@@ -1,0 +1,544 @@
+html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>LockMachine | Segurança Industrial Inteligente</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+    }
+
+    body{
+      background:#0b0b0b;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    nav{
+      width:100%;
+      padding:25px 8%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      background:rgba(0,0,0,0.75);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(255,0,0,0.2);
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:700;
+      color:#ff1f1f;
+      letter-spacing:1px;
+    }
+
+    .logo span{
+      color:white;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:35px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+      font-weight:500;
+    }
+
+    nav ul li a:hover{
+      color:#ff1f1f;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:140px 8%;
+      gap:50px;
+      background:
+      linear-gradient(to right, rgba(0,0,0,0.92), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1565008447742-97f6f38c985c?q=80&w=1974&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+    }
+
+    .hero-text{
+      max-width:650px;
+    }
+
+    .hero-text h1{
+      font-size:65px;
+      line-height:1.1;
+      margin-bottom:25px;
+    }
+
+    .hero-text h1 span{
+      color:#ff1f1f;
+    }
+
+    .hero-text p{
+      color:#cfcfcf;
+      line-height:1.8;
+      font-size:18px;
+      margin-bottom:35px;
+    }
+
+    .btn{
+      padding:16px 38px;
+      border:none;
+      background:#ff1f1f;
+      color:white;
+      border-radius:8px;
+      font-size:16px;
+      font-weight:600;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 0 20px rgba(255,0,0,0.5);
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      background:#ff3b3b;
+    }
+
+    .hero-card{
+      width:380px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:20px;
+      padding:35px;
+      backdrop-filter:blur(15px);
+      box-shadow:0 0 30px rgba(255,0,0,0.2);
+    }
+
+    .hero-card h2{
+      color:#ff1f1f;
+      margin-bottom:20px;
+    }
+
+    .hero-card p{
+      color:#d8d8d8;
+      line-height:1.7;
+    }
+
+    section{
+      padding:100px 8%;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:70px;
+    }
+
+    .title h2{
+      font-size:45px;
+      color:#ff1f1f;
+      margin-bottom:15px;
+    }
+
+    .title p{
+      color:#bdbdbd;
+      max-width:700px;
+      margin:auto;
+      line-height:1.8;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#131313;
+      border-radius:18px;
+      padding:35px;
+      transition:0.4s;
+      border:1px solid rgba(255,255,255,0.05);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      border:1px solid rgba(255,0,0,0.4);
+      box-shadow:0 0 25px rgba(255,0,0,0.2);
+    }
+
+    .card h3{
+      color:#ff1f1f;
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .card p{
+      color:#c9c9c9;
+      line-height:1.8;
+    }
+
+    .about{
+      display:flex;
+      align-items:center;
+      gap:60px;
+      flex-wrap:wrap;
+    }
+
+    .about img{
+      width:500px;
+      border-radius:20px;
+      box-shadow:0 0 30px rgba(255,0,0,0.3);
+    }
+
+    .about-text{
+      flex:1;
+    }
+
+    .about-text h2{
+      font-size:42px;
+      margin-bottom:20px;
+      color:#ff1f1f;
+    }
+
+    .about-text p{
+      color:#d3d3d3;
+      line-height:1.9;
+      margin-bottom:20px;
+    }
+
+    .numbers{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:30px;
+      text-align:center;
+    }
+
+    .number-box{
+      background:#121212;
+      padding:40px 20px;
+      border-radius:18px;
+    }
+
+    .number-box h3{
+      font-size:55px;
+      color:#ff1f1f;
+      margin-bottom:10px;
+    }
+
+    .number-box p{
+      color:#d0d0d0;
+    }
+
+    footer{
+      background:#050505;
+      padding:40px;
+      text-align:center;
+      border-top:1px solid rgba(255,255,255,0.08);
+    }
+
+    footer p{
+      color:#999;
+    }
+
+    @media(max-width:950px){
+
+      .hero{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .hero-text h1{
+        font-size:50px;
+      }
+
+      .hero-card{
+        width:100%;
+      }
+
+      .about{
+        flex-direction:column;
+      }
+
+      .about img{
+        width:100%;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Lock<span>Machine</span></div>
+
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#funciona">Como Funciona</a></li>
+      <li><a href="#vantagens">Vantagens</a></li>
+      <li><a href="#impacto">Impacto</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Segurança Inteligente
+        para Máquinas
+        <span>Industriais</span>
+      </h1>
+
+      <p>
+        O LockMachine é um sistema desenvolvido para impedir
+        acidentes graves em ambientes industriais, bloqueando
+        automaticamente o funcionamento de máquinas perigosas
+        quando o operador não possui treinamento válido.
+      </p>
+
+      <a href="tela_de_login.html" class="btn" style="text-decoration: none; display: inline-block;">
+        Faça Login 
+    </a>
+
+    </div>
+
+    <div class="hero-card">
+
+      <h2>Objetivo Principal</h2>
+
+      <p>
+        Reduzir acidentes de trabalho em máquinas industriais
+        pesadas através de um sistema automatizado de validação
+        de treinamentos, cursos obrigatórios e autorização
+        operacional dos funcionários.
+      </p>
+
+    </div>
+
+  </section>
+
+  <section id="sobre">
+
+    <div class="title">
+      <h2>Sobre o Projeto</h2>
+
+      <p>
+        O LockMachine foi pensado para trazer mais segurança,
+        controle e prevenção dentro das indústrias modernas.
+      </p>
+    </div>
+
+    <div class="about">
+
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=2070&auto=format&fit=crop">
+
+      <div class="about-text">
+
+        <h2>Tecnologia Aplicada à Segurança</h2>
+
+        <p>
+          O sistema verifica automaticamente se o operador
+          possui autorização para utilizar determinada máquina.
+        </p>
+
+        <p>
+          Caso o curso obrigatório esteja vencido ou inexistente,
+          a máquina permanece bloqueada, evitando riscos
+          operacionais e acidentes graves.
+        </p>
+
+        <p>
+          Além disso, o sistema permite monitoramento em tempo
+          real e maior controle da gestão industrial.
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="funciona">
+
+    <div class="title">
+
+      <h2>Como Funciona</h2>
+
+      <p>
+        O sistema atua de maneira automatizada e inteligente
+        dentro do ambiente industrial.
+      </p>
+
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>1. Identificação</h3>
+
+        <p>
+          O funcionário realiza login através de crachá,
+          biometria ou identificação digital.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>2. Verificação</h3>
+
+        <p>
+          O sistema analisa treinamentos, certificados
+          e permissões do operador.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>3. Liberação</h3>
+
+        <p>
+          Caso esteja autorizado, a máquina é liberada
+          automaticamente para operação.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>4. Bloqueio Inteligente</h3>
+
+        <p>
+          Se houver irregularidade, o sistema impede
+          imediatamente o funcionamento da máquina.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="vantagens">
+
+    <div class="title">
+
+      <h2>Principais Benefícios</h2>
+
+      <p>
+        O LockMachine oferece vantagens tanto para
+        empresas quanto para funcionários.
+      </p>
+
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Maior Segurança</h3>
+
+        <p>
+          Redução significativa de acidentes graves
+          envolvendo máquinas industriais.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Controle Automatizado</h3>
+
+        <p>
+          Monitoramento inteligente dos treinamentos
+          obrigatórios dos operadores.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Prevenção</h3>
+
+        <p>
+          Evita falhas humanas e operações indevidas
+          dentro da indústria.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Eficiência Industrial</h3>
+
+        <p>
+          Mais organização, rastreabilidade e controle
+          operacional.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section id="impacto">
+
+    <div class="title">
+
+      <h2>Impacto Esperado</h2>
+
+      <p>
+        Uma solução moderna para tornar ambientes
+        industriais mais seguros e inteligentes.
+      </p>
+
+    </div>
+
+    <div class="numbers">
+
+      <div class="number-box">
+        <h3>+90%</h3>
+        <p>Redução de riscos operacionais</p>
+      </div>
+
+      <div class="number-box">
+        <h3>24h</h3>
+        <p>Monitoramento contínuo</p>
+      </div>
+
+      <div class="number-box">
+        <h3>100%</h3>
+        <p>Controle automatizado</p>
+      </div>
+
+      <div class="number-box">
+        <h3>+Segurança</h3>
+        <p>Proteção aos funcionários</p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+
+    <p>
+      © 2026 LockMachine — Sistema Inteligente de Segurança Industrial
+    </p>
+
+  </footer>
+
+</body>
+</html>
